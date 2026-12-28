@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Skill Details — SkillGap Twin AI</title>
+    <link rel="stylesheet" href="/css/variables.css">
+    <link rel="stylesheet" href="/css/dashboard.css">
+    <link rel="stylesheet" href="/css/skills.css">
+</head>
+<body class="dash-body">
+    <div class="dash-layout">
+        <aside class="dash-sidebar" id="sidebar" aria-label="Main navigation">
+            <a class="sidebar-brand" href="/pages/dashboard.html">
+                <span class="sidebar-brand-mark">SG</span>
+                <span>SkillGap Twin AI</span>
+            </a>
+            <ul class="sidebar-nav">
+                <li><a class="sidebar-link" href="/pages/dashboard.html"><span>Dashboard</span></a></li>
+                <li><a class="sidebar-link" href="/pages/profile.html"><span>My Profile</span></a></li>
+                <li><a class="sidebar-link" href="/pages/skills.html"><span>My Skills</span></a></li>
+                <li><a class="sidebar-link active" href="/pages/skill-catalog.html"><span>Skill Catalog</span></a></li>
+                <li><a class="sidebar-link" href="/pages/career-roles.html"><span>Career Roles</span></a></li>
+                <li><a class="sidebar-link" href="/pages/digital-twin.html"><span>Digital Twin &amp; Gap</span></a></li>
+                <li><a class="sidebar-link" href="/pages/roadmap.html"><span>Roadmap &amp; Intel</span></a></li>
+                <li><a class="sidebar-link" href="/pages/career-tools.html"><span>Assessments &amp; Tools</span></a></li>
+                <li><a class="sidebar-link" href="/pages/reports.html"><span>Opportunities &amp; PDF</span></a></li>
+                <li><a class="sidebar-link" href="/pages/admin-dashboard.html"><span>Mentor / Admin</span></a></li>
+            </ul>
+            <div class="sidebar-footer">
+                <button type="button" class="sidebar-btn" id="logoutBtn">Logout</button>
+            </div>
+        </aside>
+
+        <div class="dash-main">
+            <header class="dash-header">
+                <div>
+                    <button type="button" class="mobile-menu-btn" id="mobileMenuBtn">Menu</button>
+                    <h1 id="skillTitle">Skill Details</h1>
+                    <p id="skillMeta">Loading...</p>
+                </div>
+                <span class="role-badge" id="headerUserRole">STUDENT</span>
+            </header>
+
+            <main class="dash-content">
+                <div id="detailMessage" class="status-banner" role="alert" aria-live="polite" hidden></div>
+
+                <section class="panel-card">
+                    <h2>Overview</h2>
+                    <p id="skillDesc" class="panel-desc"></p>
+
+                    <div style="margin-bottom:1rem;">
+                        <strong>Prerequisites:</strong>
+                        <div class="detail-tags" id="prereqTags"></div>
+                    </div>
+
+                    <div style="margin-bottom:1rem;">
+                        <strong>Related Career Roles:</strong>
+                        <div class="detail-tags" id="roleTags"></div>
+                    </div>
+
+                    <div class="panel-desc" id="studentSkillStatus"></div>
+                    <div class="card-actions">
+                        <a class="btn-sm btn-sm-primary" id="addSkillCta" href="/pages/skills.html" hidden>Add to My Skills</a>
+                        <a class="btn-sm" id="historyLink" href="/pages/skill-history.html" hidden>View Progress History</a>
+                        <a class="btn-sm" href="/pages/skill-catalog.html">Back to Catalog</a>
+                    </div>
+                </section>
+
+                <section class="panel-card" id="evidenceSection" hidden>
+                    <h2>Evidence Links (Metadata Only)</h2>
+                    <p class="panel-desc">Submitted URLs always start as <strong>PENDING</strong> until future mentor/admin verification.</p>
+                    <div id="evidenceMessage" class="status-banner" role="alert" aria-live="polite" hidden></div>
+
+                    <form id="evidenceForm" class="filter-bar">
+                        <select id="evidenceType" required>
+                            <option value="PROJECT">PROJECT</option>
+                            <option value="CERTIFICATE">CERTIFICATE</option>
+                            <option value="RESUME">RESUME</option>
+                            <option value="PRACTICAL_TASK">PRACTICAL_TASK</option>
+                            <option value="SELF_DECLARATION">SELF_DECLARATION</option>
+                        </select>
+                        <input id="evidenceTitle" type="text" required minlength="2" maxlength="180" placeholder="Evidence title (e.g., Spring Boot REST Repo)">
+                        <input id="evidenceUrl" type="url" required maxlength="500" placeholder="https://github.com/...">
+                        <button type="submit" class="btn-sm btn-sm-primary" id="addEvidenceBtn">Submit Evidence</button>
+                    </form>
+
+                    <div id="evidenceList"></div>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <script src="/js/api.js"></script>
+    <script src="/js/auth-guard.js"></script>
+    <script src="/js/skill-detail.js"></script>
+</body>
+</html>

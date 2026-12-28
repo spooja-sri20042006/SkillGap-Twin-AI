@@ -1,0 +1,7 @@
+flowchart LR
+    S["Student"] -->|Skills, Profile, Quiz Answers, Resume/JD| SYS["SkillGap Twin AI\n(Spring Boot Monolith)"]
+    SYS -->|Readiness, Gap, Roadmap, PDF Report| S
+    M["Mentor"] -->|Verify / Reject Evidence| SYS
+    SYS -->|Pending Evidence List| M
+    A["Admin"] -->|Toggle Skills/Roles, View Stats| SYS
+    SYS -->|Aggregate Platform Stats| A

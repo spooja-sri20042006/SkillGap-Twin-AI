@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Assessments &amp; Career Tools — SkillGap Twin AI</title>
+    <link rel="stylesheet" href="/css/variables.css">
+    <link rel="stylesheet" href="/css/dashboard.css">
+    <link rel="stylesheet" href="/css/skills.css">
+</head>
+<body class="dash-body">
+    <div class="dash-layout">
+        <aside class="dash-sidebar" id="sidebar">
+            <a class="sidebar-brand" href="/pages/dashboard.html"><span class="sidebar-brand-mark">SG</span><span>SkillGap Twin AI</span></a>
+            <ul class="sidebar-nav">
+                <li><a class="sidebar-link" href="/pages/dashboard.html"><span>Dashboard</span></a></li>
+                <li><a class="sidebar-link" href="/pages/profile.html"><span>My Profile</span></a></li>
+                <li><a class="sidebar-link" href="/pages/skills.html"><span>My Skills</span></a></li>
+                <li><a class="sidebar-link" href="/pages/career-roles.html"><span>Career Roles</span></a></li>
+                <li><a class="sidebar-link" href="/pages/digital-twin.html"><span>Digital Twin &amp; Gap</span></a></li>
+                <li><a class="sidebar-link" href="/pages/roadmap.html"><span>Roadmap &amp; Intel</span></a></li>
+                <li><a class="sidebar-link active" href="/pages/career-tools.html"><span>Assessments &amp; Tools</span></a></li>
+                <li><a class="sidebar-link" href="/pages/reports.html"><span>Opportunities &amp; PDF</span></a></li>
+                <li><a class="sidebar-link" href="/pages/admin-dashboard.html"><span>Mentor / Admin</span></a></li>
+            </ul>
+            <div class="sidebar-footer"><button type="button" class="sidebar-btn" id="logoutBtn">Logout</button></div>
+        </aside>
+        <div class="dash-main">
+            <header class="dash-header">
+                <div>
+                    <button type="button" class="mobile-menu-btn" id="mobileMenuBtn">Menu</button>
+                    <h1>Assessments, Mock Interview, Resume &amp; JD Match</h1>
+                    <p>Deterministic MCQ scoring, keyword-rubric interviews, and catalog keyword matching.</p>
+                </div>
+                <span class="role-badge" id="headerUserRole">STUDENT</span>
+            </header>
+            <main class="dash-content">
+                <div id="toolsMessage" class="status-banner" role="alert" hidden></div>
+
+                <section class="panel-card">
+                    <h2>Skill MCQ Assessments</h2>
+                    <div id="assessmentList"></div>
+                    <div id="quizBox" hidden style="margin-top:1rem;"></div>
+                </section>
+
+                <section class="panel-card">
+                    <h2>Mock Interview Practice (Rubric-Based)</h2>
+                    <div class="form-field">
+                        <label for="interviewQuestionSelect">Select Question</label>
+                        <select id="interviewQuestionSelect"></select>
+                    </div>
+                    <div class="form-field" style="margin-top:0.65rem;">
+                        <label for="interviewAnswer">Your Answer</label>
+                        <textarea id="interviewAnswer" placeholder="Write your structured technical explanation..."></textarea>
+                    </div>
+                    <button type="button" class="primary-btn" id="submitInterviewBtn">Evaluate Answer</button>
+                    <p class="panel-desc" id="interviewFeedback" style="margin-top:0.75rem;"></p>
+                </section>
+
+                <section class="panel-card">
+                    <h2>Resume Skill Analyzer (Keyword Matching)</h2>
+                    <div class="form-field">
+                        <label for="resumeText">Paste Resume Text</label>
+                        <textarea id="resumeText" placeholder="Paste plain text from your resume..."></textarea>
+                    </div>
+                    <button type="button" class="primary-btn" id="analyzeResumeBtn">Analyze Resume</button>
+                    <p class="panel-desc" id="resumeResult" style="margin-top:0.75rem;"></p>
+                </section>
+
+                <section class="panel-card">
+                    <h2>Job Description Matcher</h2>
+                    <div class="form-field">
+                        <label for="jdText">Paste Job Description</label>
+                        <textarea id="jdText" placeholder="Paste target job description text..."></textarea>
+                    </div>
+                    <button type="button" class="primary-btn" id="matchJdBtn">Match Job Description</button>
+                    <p class="panel-desc" id="jdResult" style="margin-top:0.75rem;"></p>
+                </section>
+            </main>
+        </div>
+    </div>
+    <script src="/js/api.js"></script>
+    <script src="/js/auth-guard.js"></script>
+    <script src="/js/workspace-pages.js"></script>
+    <script src="/js/career-tools.js"></script>
+</body>
+</html>

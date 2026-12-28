@@ -1,0 +1,15 @@
+flowchart TD
+    S["Student"] --> P1["1.0 Auth & Profile"]
+    S --> P2["2.0 Skill Catalog & CRUD"]
+    S --> P3["3.0 Digital Twin & Gap Engine"]
+    S --> P4["4.0 Roadmap & Career Tools"]
+    S --> P5["5.0 PDF Report Generator"]
+    M["Mentor"] --> P6["6.0 Evidence Verification"]
+    A["Admin"] --> P7["7.0 Admin Analytics"]
+    P1 --> D1[("users / user_profiles")]
+    P2 --> D2[("skills / user_skills / evidence")]
+    P3 --> D3[("career_role_skills / target_roles")]
+    P4 --> D4[("roadmaps / assessments / interviews")]
+    P5 --> D2
+    P6 --> D2
+    P7 --> D1

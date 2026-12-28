@@ -1,0 +1,18 @@
+sequenceDiagram
+    participant U as Browser
+    participant F as JwtAuthenticationFilter
+    participant C as AuthController
+    participant S as AuthService
+    participant J as JwtService
+    participant DB as MySQL
+
+    U->>C: POST /api/auth/login (email, password)
+    C->>S: login(LoginRequest)
+    S->>DB: findByEmailIgnoreCase()
+    S->>S: Verify ACTIVE & BCrypt.matches()
+    S->>J: generateToken(user) [sub, role, tv, exp]
+    C-->>U: 200 OK (accessToken, Bearer, user)
+    U->>F: GET /api/auth/me (Authorization: Bearer <jwt>)
+    F->>J: parseAndValidateClaims(jwt)
+    F->>DB: Reload user & verify tokenVersion == tv
+    F-->>U: 200 OK (UserResponse)

@@ -1,0 +1,21 @@
+flowchart LR
+    subgraph Frontend["Static Web UI"]
+        HTML["14 HTML Pages"]
+        CSS["Shared CSS System"]
+        JS["18 Vanilla JS Modules"]
+    end
+    subgraph Backend["Spring Boot 3.3.5"]
+        SEC["Security & JWT Filter"]
+        API["REST Controllers"]
+        ENG["Digital Twin & Intelligence Services"]
+        PDF["PDFBox Report Service"]
+        JPA["Spring Data JPA"]
+    end
+    DB[("MySQL 26.7")]
+    HTML --> JS
+    JS --> SEC
+    SEC --> API
+    API --> ENG
+    API --> PDF
+    ENG --> JPA
+    JPA --> DB

@@ -1,0 +1,8 @@
+flowchart TD
+    A["Student Submits HTTP/HTTPS URL"] --> B["Saved with Status = PENDING"]
+    B --> C{"Reviewer Role Check"}
+    C -->|STUDENT| D["403 Forbidden"]
+    C -->|MENTOR / ADMIN| E["GET /api/mentor/evidence/pending"]
+    E --> F["PUT /api/mentor/evidence/{id}/verify"]
+    F --> G["Status = VERIFIED / REJECTED / NEEDS_REVISION\nRecord reviewer_id & verified_at"]
+    G --> H["AuditLog Entry Saved"]

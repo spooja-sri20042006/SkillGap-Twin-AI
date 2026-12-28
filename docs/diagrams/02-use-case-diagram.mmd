@@ -1,0 +1,31 @@
+flowchart LR
+    S(["STUDENT"])
+    M(["MENTOR"])
+    A(["ADMIN"])
+
+    subgraph Platform["SkillGap Twin AI"]
+        UC1["Register / Login / Profile"]
+        UC2["Browse Catalog & Manage Skills"]
+        UC3["Select Target Career Role"]
+        UC4["View Digital Twin, Gap & Readiness"]
+        UC5["Run What-If Simulation"]
+        UC6["Generate Learning Roadmap"]
+        UC7["MCQ Quiz & Mock Interview"]
+        UC8["Resume & JD Keyword Match"]
+        UC9["Submit Evidence URL & Download PDF"]
+        UC10["Review Pending Evidence"]
+        UC11["View Platform Stats & Toggle Skills/Roles"]
+    end
+
+    S --> UC1
+    S --> UC2
+    S --> UC3
+    S --> UC4
+    S --> UC5
+    S --> UC6
+    S --> UC7
+    S --> UC8
+    S --> UC9
+    M --> UC10
+    A --> UC10
+    A --> UC11

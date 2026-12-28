@@ -1,0 +1,10 @@
+flowchart LR
+    subgraph Client["User Machine (Browser)"]
+        BR["Modern Browser\nhttp://localhost:8090"]
+    end
+    subgraph Host["Local Windows 11 Host"]
+        JVM["Java 23.0.1 (--release 21)\nskillgap-twin-ai-0.1.0-SNAPSHOT.jar\nEmbedded Tomcat :8090"]
+        MYSQL["MySQL267 Service\nPort :3306\nskillgap_twin_ai"]
+    end
+    BR -->|HTTP + Bearer JWT| JVM
+    JVM -->|JDBC / HikariCP| MYSQL

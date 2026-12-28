@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register — SkillGap Twin AI</title>
+    <link rel="stylesheet" href="/css/variables.css">
+    <link rel="stylesheet" href="/css/auth.css">
+</head>
+<body class="auth-body">
+    <main class="auth-shell">
+        <section class="auth-brand-panel" aria-label="SkillGap Twin AI overview">
+            <div>
+                <a class="auth-logo" href="/">
+                    <span class="auth-logo-mark">SG</span>
+                    <span>SkillGap Twin AI</span>
+                </a>
+                <h2 class="auth-tagline">Build your digital future with verified skills.</h2>
+                <p class="auth-copy">
+                    Create a student account to track competencies, analyze prerequisites,
+                    and prepare for target engineering roles transparently.
+                </p>
+                <svg class="auth-nodes" viewBox="0 0 260 120" aria-hidden="true">
+                    <line x1="30" y1="60" x2="110" y2="25" stroke="#818cf8" stroke-width="2" />
+                    <line x1="30" y1="60" x2="110" y2="95" stroke="#06b6d4" stroke-width="2" />
+                    <line x1="110" y1="25" x2="210" y2="60" stroke="#c084fc" stroke-width="2" />
+                    <line x1="110" y1="95" x2="210" y2="60" stroke="#818cf8" stroke-width="2" />
+                    <circle cx="30" cy="60" r="9" fill="#06b6d4" />
+                    <circle cx="110" cy="25" r="8" fill="#818cf8" />
+                    <circle cx="110" cy="95" r="8" fill="#c084fc" />
+                    <circle cx="210" cy="60" r="11" fill="#4f46e5" stroke="#e0e7ff" stroke-width="2" />
+                </svg>
+            </div>
+            <p class="auth-footnote">Public registrations create STUDENT accounts only.</p>
+        </section>
+
+        <section class="auth-form-panel">
+            <h1 class="auth-title">Create your account</h1>
+            <p class="auth-subtitle">Start your SkillGap Twin AI journey.</p>
+
+            <div id="formMessage" class="alert-box" role="alert" aria-live="polite" hidden></div>
+
+            <form id="registerForm" novalidate>
+                <div class="form-group">
+                    <label class="form-label" for="fullName">Full name</label>
+                    <input class="form-input" id="fullName" name="fullName" type="text" required minlength="2" maxlength="100" autocomplete="name" placeholder="Enter your full name">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="email">Email address</label>
+                    <input class="form-input" id="email" name="email" type="email" required maxlength="150" autocomplete="email" placeholder="student@example.com">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="password">Password</label>
+                    <div class="password-wrap">
+                        <input class="form-input" id="password" name="password" type="password" required minlength="8" maxlength="72" autocomplete="new-password" placeholder="Create a strong password">
+                        <button class="toggle-pw-btn" type="button" data-toggle-password="password" aria-pressed="false" aria-label="Toggle password visibility">Show</button>
+                    </div>
+                    <ul class="pw-hints">
+                        <li>8–72 characters, no spaces</li>
+                        <li>Include uppercase, lowercase, number, and special character</li>
+                    </ul>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="confirmPassword">Confirm password</label>
+                    <div class="password-wrap">
+                        <input class="form-input" id="confirmPassword" name="confirmPassword" type="password" required autocomplete="new-password" placeholder="Re-enter your password">
+                        <button class="toggle-pw-btn" type="button" data-toggle-password="confirmPassword" aria-pressed="false" aria-label="Toggle confirm password visibility">Show</button>
+                    </div>
+                </div>
+
+                <button class="auth-btn" id="registerBtn" type="submit">Create Account</button>
+            </form>
+
+            <div class="auth-links">
+                <span>Already have an account? <a href="/pages/login.html">Sign in</a></span>
+                <a href="/">Back to home</a>
+            </div>
+        </section>
+    </main>
+
+    <script src="/js/api.js"></script>
+    <script src="/js/auth.js"></script>
+</body>
+</html>

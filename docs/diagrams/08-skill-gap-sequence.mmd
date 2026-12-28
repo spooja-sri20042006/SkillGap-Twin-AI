@@ -1,0 +1,13 @@
+sequenceDiagram
+    participant U as Browser
+    participant C as DigitalTwinController
+    participant S as DigitalTwinService
+    participant DB as MySQL
+
+    U->>C: GET /api/student/skill-gap (Bearer JWT)
+    C->>S: analyzeSkillGap(userId)
+    S->>DB: Load StudentTargetRole + CareerRoleSkill
+    S->>DB: Load UserSkill effective scores
+    S->>S: Compute gap, priority & weighted readiness
+    S-->>C: Skill gap breakdown + readiness %
+    C-->>U: 200 OK (ApiResponse)

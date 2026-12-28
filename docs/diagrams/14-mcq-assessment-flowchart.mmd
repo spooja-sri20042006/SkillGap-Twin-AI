@@ -1,0 +1,8 @@
+flowchart TD
+    A(["Select Skill"]) --> B["POST /api/student/assessments/{skillId}/start"]
+    B --> C["Create IN_PROGRESS Attempt\nReturn Questions (NO correctOption)"]
+    C --> D["Student Selects Answers"]
+    D --> E["POST /api/student/assessments/{attemptId}/submit"]
+    E --> F["Grade Server-Side & Compute %"]
+    F --> G["Mark EVALUATED & Update UserSkill.verifiedScore"]
+    G --> H(["Return Score & Explanations"])

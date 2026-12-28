@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard — SkillGap Twin AI</title>
+    <link rel="stylesheet" href="/css/variables.css">
+    <link rel="stylesheet" href="/css/dashboard.css">
+    <link rel="stylesheet" href="/css/skills.css">
+</head>
+<body class="dash-body dash-compact">
+    <div class="dash-layout">
+        <aside class="dash-sidebar" id="sidebar" aria-label="Main navigation">
+            <a class="sidebar-brand" href="/pages/dashboard.html">
+                <span class="sidebar-brand-mark">SG</span>
+                <span>SkillGap Twin AI</span>
+            </a>
+
+            <ul class="sidebar-nav">
+                <li><a class="sidebar-link active" href="/pages/dashboard.html"><span>Dashboard</span></a></li>
+                <li><a class="sidebar-link" href="/pages/profile.html"><span>My Profile</span></a></li>
+                <li><a class="sidebar-link" href="/pages/skills.html"><span>My Skills</span></a></li>
+                <li><a class="sidebar-link" href="/pages/skill-catalog.html"><span>Skill Catalog</span></a></li>
+                <li><a class="sidebar-link" href="/pages/career-roles.html"><span>Career Roles</span></a></li>
+                <li><a class="sidebar-link" href="/pages/digital-twin.html"><span>Digital Twin &amp; Gap</span></a></li>
+                <li><a class="sidebar-link" href="/pages/roadmap.html"><span>Roadmap &amp; Intel</span></a></li>
+                <li><a class="sidebar-link" href="/pages/career-tools.html"><span>Assessments &amp; Tools</span></a></li>
+                <li><a class="sidebar-link" href="/pages/reports.html"><span>Opportunities &amp; PDF</span></a></li>
+                <li><a class="sidebar-link" href="/pages/admin-dashboard.html"><span>Mentor / Admin</span></a></li>
+            </ul>
+
+            <div class="sidebar-footer">
+                <button type="button" class="sidebar-btn" id="logoutBtn">Logout</button>
+            </div>
+        </aside>
+
+        <div class="dash-main">
+            <header class="dash-header">
+                <div>
+                    <button type="button" class="mobile-menu-btn" id="mobileMenuBtn">Menu</button>
+                    <h1>Dashboard</h1>
+                    <p>Welcome back, <strong id="headerUserName">User</strong></p>
+                </div>
+                <span class="role-badge" id="headerUserRole">STUDENT</span>
+            </header>
+
+            <main class="dash-content">
+                <div class="dash-top-row">
+                    <section class="panel-card">
+                        <h2>Hello, <span id="welcomeUserName">Student</span></h2>
+                        <p class="panel-desc">
+                            You are signed in with account <strong id="accountEmailText">—</strong>
+                            (status: <strong id="accountStatusText">—</strong>).
+                            Complete your academic profile so future digital twin phases can personalize recommendations.
+                        </p>
+                        <a class="primary-btn" style="display:inline-block;text-decoration:none;" href="/pages/profile.html">Update My Profile</a>
+                    </section>
+
+                    <section class="panel-card">
+                        <h2>My Skills Snapshot</h2>
+                        <p class="panel-desc">Real counts from your database records. Self-assessment is not verified competency.</p>
+                        <div class="summary-grid">
+                            <div class="summary-tile"><span class="tile-label">Total Skills</span><strong class="tile-value" id="dashTotalSkills">0</strong></div>
+                            <div class="summary-tile"><span class="tile-label">Learning</span><strong class="tile-value" id="dashLearningSkills">0</strong></div>
+                            <div class="summary-tile"><span class="tile-label">Confident</span><strong class="tile-value" id="dashConfidentSkills">0</strong></div>
+                            <div class="summary-tile"><span class="tile-label">Needs Revision</span><strong class="tile-value" id="dashRevisionSkills">0</strong></div>
+                        </div>
+                        <div class="card-actions">
+                            <a class="btn-sm btn-sm-primary" href="/pages/skills.html">Manage My Skills</a>
+                            <a class="btn-sm" href="/pages/skill-catalog.html">Explore Skill Catalog</a>
+                        </div>
+                    </section>
+                </div>
+
+                <section class="panel-card">
+                    <h2>Upcoming Platform Modules</h2>
+                    <p class="panel-desc">
+                        No AI readiness scores or predictions are calculated yet.
+                    </p>
+                    <div class="module-grid">
+                        <article class="module-card">
+                            <span class="module-badge">Phase 4</span>
+                            <h3>My Skills &amp; Evidence</h3>
+                            <p>Manage self-reported skills, evidence links, and progress history.</p>
+                        </article>
+                        <article class="module-card">
+                            <span class="module-badge">Coming soon</span>
+                            <h3>Current Digital Twin</h3>
+                            <p>Aggregate verified assessments, practical tasks, and confidence.</p>
+                        </article>
+                        <article class="module-card">
+                            <span class="module-badge">Coming soon</span>
+                            <h3>Skill Gap Analysis</h3>
+                            <p>Compare your competencies against target career role weights.</p>
+                        </article>
+                        <article class="module-card">
+                            <span class="module-badge">Coming soon</span>
+                            <h3>What-If Simulation</h3>
+                            <p>Project readiness across different weekly learning schedules.</p>
+                        </article>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <script src="/js/api.js"></script>
+    <script src="/js/auth-guard.js"></script>
+    <script src="/js/dashboard.js"></script>
+</body>
+</html>

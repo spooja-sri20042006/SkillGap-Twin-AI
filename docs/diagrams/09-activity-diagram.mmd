@@ -1,0 +1,12 @@
+flowchart TD
+    A(["Start"]) --> B["Register / Login"]
+    B --> C["Add Self-Assessed Skills"]
+    C --> D["Select Target Career Role"]
+    D --> E["View Digital Twin & Gap"]
+    E --> F{"Run What-If?"}
+    F -->|Yes| G["Simulate Skill Boost (In-Memory)"]
+    G --> E
+    F -->|No| H["Generate Roadmap"]
+    H --> I["Take MCQ / Mock Interview"]
+    I --> J["Download Career PDF"]
+    J --> K(["End"])

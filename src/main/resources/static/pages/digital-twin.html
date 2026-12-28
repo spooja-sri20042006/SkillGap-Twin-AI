@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Twin &amp; Skill Gap — SkillGap Twin AI</title>
+    <link rel="stylesheet" href="/css/variables.css">
+    <link rel="stylesheet" href="/css/dashboard.css">
+    <link rel="stylesheet" href="/css/skills.css">
+</head>
+<body class="dash-body">
+    <div class="dash-layout">
+        <aside class="dash-sidebar" id="sidebar">
+            <a class="sidebar-brand" href="/pages/dashboard.html"><span class="sidebar-brand-mark">SG</span><span>SkillGap Twin AI</span></a>
+            <ul class="sidebar-nav">
+                <li><a class="sidebar-link" href="/pages/dashboard.html"><span>Dashboard</span></a></li>
+                <li><a class="sidebar-link" href="/pages/profile.html"><span>My Profile</span></a></li>
+                <li><a class="sidebar-link" href="/pages/skills.html"><span>My Skills</span></a></li>
+                <li><a class="sidebar-link" href="/pages/career-roles.html"><span>Career Roles</span></a></li>
+                <li><a class="sidebar-link active" href="/pages/digital-twin.html"><span>Digital Twin &amp; Gap</span></a></li>
+                <li><a class="sidebar-link" href="/pages/roadmap.html"><span>Roadmap &amp; Intel</span></a></li>
+                <li><a class="sidebar-link" href="/pages/career-tools.html"><span>Assessments &amp; Tools</span></a></li>
+                <li><a class="sidebar-link" href="/pages/reports.html"><span>Opportunities &amp; PDF</span></a></li>
+                <li><a class="sidebar-link" href="/pages/admin-dashboard.html"><span>Mentor / Admin</span></a></li>
+            </ul>
+            <div class="sidebar-footer"><button type="button" class="sidebar-btn" id="logoutBtn">Logout</button></div>
+        </aside>
+        <div class="dash-main">
+            <header class="dash-header">
+                <div>
+                    <button type="button" class="mobile-menu-btn" id="mobileMenuBtn">Menu</button>
+                    <h1>Digital Twin, Skill Gap &amp; What-If</h1>
+                    <p>Deterministic rule-based analysis — not a trained ML prediction.</p>
+                </div>
+                <span class="role-badge" id="headerUserRole">STUDENT</span>
+            </header>
+            <main class="dash-content">
+                <div id="twinMessage" class="status-banner" role="alert" hidden></div>
+                <section class="summary-grid">
+                    <div class="summary-tile"><span class="tile-label">Readiness Estimate</span><strong class="tile-value" id="readinessVal">—</strong></div>
+                    <div class="summary-tile"><span class="tile-label">Missing Skills</span><strong class="tile-value" id="missingCount">0</strong></div>
+                    <div class="summary-tile"><span class="tile-label">Partial Match</span><strong class="tile-value" id="partialCount">0</strong></div>
+                    <div class="summary-tile"><span class="tile-label">Strong Skills</span><strong class="tile-value" id="strongCount">0</strong></div>
+                </section>
+                <section class="panel-card">
+                    <h2>Skill Gap Breakdown</h2>
+                    <p class="panel-desc" id="readinessFormula">Formula: sum(min(1, current/required) × weight) / sum(weight) × 100</p>
+                    <div id="gapTableBox"></div>
+                </section>
+                <section class="panel-card">
+                    <h2>What-If Readiness Simulation</h2>
+                    <p class="panel-desc">Simulate improving a role skill without modifying your actual saved records.</p>
+                    <form id="whatIfForm" class="filter-bar">
+                        <select id="simSkillId" required></select>
+                        <input id="simScore" type="number" min="0" max="100" value="80" required placeholder="Simulated score (0-100)">
+                        <button type="submit" class="btn-sm btn-sm-primary">Simulate Scenario</button>
+                    </form>
+                    <p id="simResultText" class="panel-desc"></p>
+                </section>
+            </main>
+        </div>
+    </div>
+    <script src="/js/api.js"></script>
+    <script src="/js/auth-guard.js"></script>
+    <script src="/js/workspace-pages.js"></script>
+    <script src="/js/digital-twin.js"></script>
+</body>
+</html>

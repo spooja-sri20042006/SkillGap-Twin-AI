@@ -1,0 +1,8 @@
+flowchart LR
+    S1["UserSkill\n(selfReportedScore)"] --> AGG["Effective Score Selector\n(verifiedScore ?? selfReportedScore)"]
+    S2["Assessment\n(verifiedScore)"] --> AGG
+    AGG --> CUR["Current Digital Twin"]
+    CR["CareerRoleSkill\n(requiredProficiency, weight)"] --> TGT["Target Digital Twin"]
+    CUR --> GAP["Skill Gap & Weighted Readiness"]
+    TGT --> GAP
+    GAP --> OUT["Priority List + Explainable Reasons"]

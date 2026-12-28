@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile — SkillGap Twin AI</title>
+    <link rel="stylesheet" href="/css/variables.css">
+    <link rel="stylesheet" href="/css/dashboard.css">
+</head>
+<body class="dash-body">
+    <div class="dash-layout">
+        <aside class="dash-sidebar" id="sidebar" aria-label="Main navigation">
+            <a class="sidebar-brand" href="/pages/dashboard.html">
+                <span class="sidebar-brand-mark">SG</span>
+                <span>SkillGap Twin AI</span>
+            </a>
+
+            <ul class="sidebar-nav">
+                <li><a class="sidebar-link" href="/pages/dashboard.html"><span>Dashboard</span></a></li>
+                <li><a class="sidebar-link active" href="/pages/profile.html"><span>My Profile</span></a></li>
+                <li><a class="sidebar-link" href="/pages/skills.html"><span>My Skills</span></a></li>
+                <li><a class="sidebar-link" href="/pages/skill-catalog.html"><span>Skill Catalog</span></a></li>
+                <li><a class="sidebar-link" href="/pages/career-roles.html"><span>Career Roles</span></a></li>
+                <li><a class="sidebar-link" href="/pages/digital-twin.html"><span>Digital Twin &amp; Gap</span></a></li>
+                <li><a class="sidebar-link" href="/pages/roadmap.html"><span>Roadmap &amp; Intel</span></a></li>
+                <li><a class="sidebar-link" href="/pages/career-tools.html"><span>Assessments &amp; Tools</span></a></li>
+                <li><a class="sidebar-link" href="/pages/reports.html"><span>Opportunities &amp; PDF</span></a></li>
+                <li><a class="sidebar-link" href="/pages/admin-dashboard.html"><span>Mentor / Admin</span></a></li>
+            </ul>
+
+            <div class="sidebar-footer">
+                <button type="button" class="sidebar-btn" id="logoutBtn">Logout</button>
+            </div>
+        </aside>
+
+        <div class="dash-main">
+            <header class="dash-header">
+                <div>
+                    <button type="button" class="mobile-menu-btn" id="mobileMenuBtn">Menu</button>
+                    <h1>My Profile</h1>
+                    <p>Manage your academic details and account security.</p>
+                </div>
+                <span class="role-badge" id="headerUserRole">STUDENT</span>
+            </header>
+
+            <main class="dash-content">
+                <section class="panel-card">
+                    <h2>Personal &amp; Academic Details</h2>
+                    <p class="panel-desc">Role, account status, and email cannot be changed here.</p>
+                    <div id="profileMessage" class="status-banner" role="alert" aria-live="polite" hidden></div>
+
+                    <form id="profileForm">
+                        <div class="form-grid">
+                            <div class="form-field">
+                                <label for="fullName">Full name</label>
+                                <input id="fullName" type="text" required minlength="2" maxlength="100">
+                            </div>
+                            <div class="form-field">
+                                <label for="email">Email (read-only)</label>
+                                <input id="email" type="email" readonly>
+                            </div>
+                            <div class="form-field">
+                                <label for="collegeName">College name</label>
+                                <input id="collegeName" type="text" maxlength="180">
+                            </div>
+                            <div class="form-field">
+                                <label for="degree">Degree</label>
+                                <input id="degree" type="text" maxlength="100" placeholder="B.E.">
+                            </div>
+                            <div class="form-field">
+                                <label for="department">Department</label>
+                                <input id="department" type="text" maxlength="100" placeholder="Computer Science and Engineering">
+                            </div>
+                            <div class="form-field">
+                                <label for="graduationYear">Graduation year</label>
+                                <input id="graduationYear" type="number" min="2000" max="2035" placeholder="2027">
+                            </div>
+                            <div class="form-field">
+                                <label for="currentSemester">Current semester</label>
+                                <input id="currentSemester" type="number" min="1" max="12" placeholder="8">
+                            </div>
+                            <div class="form-field">
+                                <label for="weeklyLearningHours">Weekly learning hours</label>
+                                <input id="weeklyLearningHours" type="number" step="0.5" min="0" max="168" placeholder="10">
+                            </div>
+                            <div class="form-field" style="grid-column: 1 / -1;">
+                                <label for="careerGoal">Career goal</label>
+                                <input id="careerGoal" type="text" maxlength="250" placeholder="Java Full Stack Developer">
+                            </div>
+                        </div>
+                        <button class="primary-btn" id="saveProfileBtn" type="submit">Save Profile Changes</button>
+                    </form>
+                </section>
+
+                <section class="panel-card">
+                    <h2>Change Password</h2>
+                    <p class="panel-desc">Changing your password invalidates all existing JWT sessions immediately.</p>
+                    <div id="passwordMessage" class="status-banner" role="alert" aria-live="polite" hidden></div>
+
+                    <form id="passwordForm">
+                        <div class="form-grid">
+                            <div class="form-field" style="grid-column: 1 / -1;">
+                                <label for="currentPassword">Current password</label>
+                                <input id="currentPassword" type="password" required autocomplete="current-password">
+                            </div>
+                            <div class="form-field">
+                                <label for="newPassword">New password</label>
+                                <input id="newPassword" type="password" required minlength="8" maxlength="72" autocomplete="new-password">
+                            </div>
+                            <div class="form-field">
+                                <label for="confirmNewPassword">Confirm new password</label>
+                                <input id="confirmNewPassword" type="password" required autocomplete="new-password">
+                            </div>
+                        </div>
+                        <button class="primary-btn" id="changePasswordBtn" type="submit">Change Password</button>
+                    </form>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <script src="/js/api.js"></script>
+    <script src="/js/auth-guard.js"></script>
+    <script src="/js/profile.js"></script>
+</body>
+</html>

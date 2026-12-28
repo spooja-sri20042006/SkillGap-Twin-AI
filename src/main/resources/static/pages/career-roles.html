@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Career Roles — SkillGap Twin AI</title>
+    <link rel="stylesheet" href="/css/variables.css">
+    <link rel="stylesheet" href="/css/dashboard.css">
+    <link rel="stylesheet" href="/css/skills.css">
+</head>
+<body class="dash-body">
+    <div class="dash-layout">
+        <aside class="dash-sidebar" id="sidebar">
+            <a class="sidebar-brand" href="/pages/dashboard.html"><span class="sidebar-brand-mark">SG</span><span>SkillGap Twin AI</span></a>
+            <ul class="sidebar-nav">
+                <li><a class="sidebar-link" href="/pages/dashboard.html"><span>Dashboard</span></a></li>
+                <li><a class="sidebar-link" href="/pages/profile.html"><span>My Profile</span></a></li>
+                <li><a class="sidebar-link" href="/pages/skills.html"><span>My Skills</span></a></li>
+                <li><a class="sidebar-link" href="/pages/skill-catalog.html"><span>Skill Catalog</span></a></li>
+                <li><a class="sidebar-link active" href="/pages/career-roles.html"><span>Career Roles</span></a></li>
+                <li><a class="sidebar-link" href="/pages/digital-twin.html"><span>Digital Twin &amp; Gap</span></a></li>
+                <li><a class="sidebar-link" href="/pages/roadmap.html"><span>Roadmap &amp; Intel</span></a></li>
+                <li><a class="sidebar-link" href="/pages/career-tools.html"><span>Assessments &amp; Tools</span></a></li>
+                <li><a class="sidebar-link" href="/pages/reports.html"><span>Opportunities &amp; PDF</span></a></li>
+                <li><a class="sidebar-link" href="/pages/admin-dashboard.html"><span>Mentor / Admin</span></a></li>
+            </ul>
+            <div class="sidebar-footer"><button type="button" class="sidebar-btn" id="logoutBtn">Logout</button></div>
+        </aside>
+        <div class="dash-main">
+            <header class="dash-header">
+                <div>
+                    <button type="button" class="mobile-menu-btn" id="mobileMenuBtn">Menu</button>
+                    <h1>Career Roles &amp; Target Selection</h1>
+                    <p>Browse seeded career roles and choose your target role with an optional deadline.</p>
+                </div>
+                <span class="role-badge" id="headerUserRole">STUDENT</span>
+            </header>
+            <main class="dash-content">
+                <div id="rolesMessage" class="status-banner" role="alert" hidden></div>
+                <section class="panel-card">
+                    <h2>Current Target Role</h2>
+                    <p class="panel-desc" id="currentTargetText">Loading...</p>
+                    <div class="filter-bar">
+                        <input id="targetDateInput" type="date" aria-label="Target deadline">
+                        <span class="card-meta">Optional deadline applied when you click "Select as Target".</span>
+                    </div>
+                </section>
+                <section class="panel-card">
+                    <h2>Available Career Roles</h2>
+                    <div class="skills-grid" id="rolesGrid"></div>
+                </section>
+                <section class="panel-card" id="roleDetailCard" hidden>
+                    <h2 id="roleDetailTitle">Role Requirements</h2>
+                    <div id="roleSkillsTable"></div>
+                </section>
+            </main>
+        </div>
+    </div>
+    <script src="/js/api.js"></script>
+    <script src="/js/auth-guard.js"></script>
+    <script src="/js/workspace-pages.js"></script>
+    <script src="/js/career-roles.js"></script>
+</body>
+</html>

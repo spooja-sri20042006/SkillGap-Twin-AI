@@ -1,0 +1,15 @@
+flowchart TD
+    UI["Vanilla HTML5 / CSS3 / JS\n(14 pages, Fetch API)"]
+    SEC["Spring Security 6 + JwtAuthenticationFilter\n(Stateless Bearer JWT, BCrypt, tokenVersion)"]
+    CTRL["12 REST Controllers\n(/api/auth, /api/users, /api/skills, /api/student, /api/mentor, /api/admin)"]
+    SVC["13 Service Classes\n(DigitalTwin, SkillIntelligence, CareerTools, PdfReport, Auth, User)"]
+    REPO["35 Spring Data JPA Repositories\n(Hibernate 6.5.3)"]
+    DB[("MySQL 26.7\nskillgap_twin_ai\n35 tables")]
+    PDF["Apache PDFBox 3.0.3\nCareer PDF Report"]
+
+    UI -->|HTTPS/HTTP JSON| SEC
+    SEC --> CTRL
+    CTRL --> SVC
+    SVC --> REPO
+    REPO --> DB
+    SVC --> PDF

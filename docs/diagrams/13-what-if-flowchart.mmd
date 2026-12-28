@@ -1,0 +1,8 @@
+flowchart TD
+    A(["Student Submits Scenario"]) --> B["Load Target Role & Current Scores"]
+    B --> C["Copy Scores into In-Memory HashMap"]
+    C --> D["Apply Simulated Scores (Clamped 0-100)"]
+    D --> E["Compute Baseline & Projected Readiness"]
+    E --> F["Calculate Readiness Delta"]
+    F --> G["Return Result (persistedToProfile = false)"]
+    G --> H(["End — Real DB Unchanged"])

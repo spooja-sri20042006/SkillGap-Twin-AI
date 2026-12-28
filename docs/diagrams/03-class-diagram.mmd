@@ -1,0 +1,73 @@
+classDiagram
+    class User {
+        +Long id
+        +String fullName
+        +String email
+        +String passwordHash
+        +UserRole role
+        +AccountStatus accountStatus
+        +int tokenVersion
+    }
+    class UserProfile {
+        +Long id
+        +String collegeName
+        +String degree
+        +String department
+        +Integer graduationYear
+        +BigDecimal weeklyLearningHours
+    }
+    class SkillCategory {
+        +Long id
+        +String name
+    }
+    class Skill {
+        +Long id
+        +String name
+        +String normalizedName
+        +SkillDifficulty difficultyLevel
+        +Integer estimatedLearningHours
+        +boolean active
+    }
+    class UserSkill {
+        +Long id
+        +SkillProficiency proficiency
+        +BigDecimal selfReportedScore
+        +BigDecimal verifiedScore
+        +BigDecimal confidenceScore
+        +LearningStatus learningStatus
+    }
+    class CareerRole {
+        +Long id
+        +String name
+        +boolean active
+    }
+    class CareerRoleSkill {
+        +BigDecimal requiredProficiency
+        +BigDecimal importanceWeight
+        +boolean mandatory
+    }
+    class StudentTargetRole {
+        +LocalDate targetDate
+    }
+    class SkillEvidence {
+        +EvidenceType evidenceType
+        +String evidenceReference
+        +EvidenceStatus evidenceStatus
+        +String reviewRemarks
+    }
+    class LearningRoadmap {
+        +String title
+        +Integer estimatedWeeks
+        +RoadmapStatus roadmapStatus
+    }
+
+    User "1" -- "0..1" UserProfile
+    User "1" -- "0..*" UserSkill
+    SkillCategory "1" -- "0..*" Skill
+    Skill "1" -- "0..*" UserSkill
+    CareerRole "1" -- "0..*" CareerRoleSkill
+    Skill "1" -- "0..*" CareerRoleSkill
+    User "1" -- "0..1" StudentTargetRole
+    CareerRole "1" -- "0..*" StudentTargetRole
+    User "1" -- "0..*" SkillEvidence
+    User "1" -- "0..*" LearningRoadmap
