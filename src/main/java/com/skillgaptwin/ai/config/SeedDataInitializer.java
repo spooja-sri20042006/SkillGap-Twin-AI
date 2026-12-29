@@ -60,7 +60,19 @@ public class SeedDataInitializer implements ApplicationRunner {
     @Override
     @Transactional
     public void run(ApplicationArguments args) {
+        if (isCatalogAlreadySeeded()) {
+            log.info("Catalog seed already complete — skipping per-item lookup queries.");
+            return;
+        }
         seedAll();
+    }
+
+    private boolean isCatalogAlreadySeeded() {
+        return categoryRepository.count() >= 12
+                && skillRepository.count() >= 42
+                && dependencyRepository.count() >= 12
+                && careerRoleRepository.count() >= 8
+                && careerRoleSkillRepository.count() >= 31;
     }
 
     @Transactional

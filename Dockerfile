@@ -11,4 +11,4 @@ WORKDIR /app
 COPY --from=build /app/target/skillgap-twin-ai-0.1.0-SNAPSHOT.jar app.jar
 
 EXPOSE 8090
-ENTRYPOINT ["sh", "-c", "java -XX:+UseSerialGC -Xmx320m -Xss512k -Dserver.port=${PORT:-8090} -Dspring.profiles.active=prod -jar app.jar"]
+ENTRYPOINT ["sh", "-c", "exec java -XX:+UseSerialGC -XX:TieredStopAtLevel=1 -Xmx280m -XX:MaxMetaspaceSize=128m -Xss512k -Dserver.address=0.0.0.0 -Dserver.port=${PORT:-8090} -Dspring.profiles.active=prod -jar app.jar"]
