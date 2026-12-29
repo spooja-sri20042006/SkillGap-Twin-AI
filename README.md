@@ -44,3 +44,12 @@
 - [Scoring Methodology](docs/scoring-methodology.md)
 - [Interview Master Guide](docs/interview-master-guide.md)
 - [Project Demo Script](docs/project-demo-script.md)
+
+
+## 🚀 Live Demo
+
+🔗 **[Click Here to Explore SkillGap Twin AI](https://skillgap-twin-ai.onrender.com)**
+
+🟢 [Backend Health Check](https://skillgap-twin-ai.onrender.com/api/health)
+
+> Hosted on Render Free Tier. The first request may take 1–3 minutes because the server sleeps during inactivity.
