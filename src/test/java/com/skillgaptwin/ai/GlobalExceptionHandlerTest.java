@@ -6,8 +6,10 @@ import com.skillgaptwin.ai.exception.DuplicateResourceException;
 import com.skillgaptwin.ai.exception.GlobalExceptionHandler;
 import com.skillgaptwin.ai.exception.ResourceNotFoundException;
 import org.junit.jupiter.api.Test;
+import org.springframework.http.HttpMethod;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.web.servlet.resource.NoResourceFoundException;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
@@ -47,5 +49,16 @@ class GlobalExceptionHandlerTest {
         assertEquals(HttpStatus.CONFLICT, response.getStatusCode());
         assertNotNull(response.getBody());
         assertFalse(response.getBody().isSuccess());
+    }
+
+    @Test
+    void handleNoResourceFoundReturns404WithoutLeakingPath() {
+        ResponseEntity<ApiResponse<Void>> response =
+                handler.handleNoResourceFound(new NoResourceFoundException(HttpMethod.GET, "secret/internal/path.css"));
+
+        assertEquals(HttpStatus.NOT_FOUND, response.getStatusCode());
+        assertNotNull(response.getBody());
+        assertFalse(response.getBody().isSuccess());
+        assertEquals("Resource not found", response.getBody().getMessage());
     }
 }
